@@ -1,7 +1,13 @@
 import {
-    ArrayMaxSize, ArrayMinSize, IsArray, IsInt,
-    IsNumber, IsOptional, IsString, Matches, Max, MaxLength,
-    Min, MinLength, IsIn,
+  ArrayMaxSize, ArrayMinSize, IsArray, IsInt, IsNumber,
+  IsOptional,
+  IsString,
+  Matches,
+  Max,
+  MaxLength,
+    Min,
+    MinLength,
+    IsIn,
     IsBoolean,
     IsUUID,
     ValidateNested
@@ -9,8 +15,9 @@ import {
 
 import { AddressDto } from "./adress.dto";
 import { Type } from "class-transformer";
+import { Optional } from "@nestjs/common";
 //peticion a los roles que hay en la tabla roles de la api
-const roles: String[] = ['administrador', 'usuario', 'invitado'];
+const roles: string[] = ['administrador', 'usuario', 'invitado'];
 
 export class CreateUserDto {
     @IsUUID() // Decorador para validar que es un UUID (identificador único universal 32 o 36 caracteres(-))
@@ -45,9 +52,11 @@ export class CreateUserDto {
     @IsIn(roles, { message: `El rol debe ser uno de los siguientes: ${roles}` })
     rol: string;
 
+    @IsOptional()
     @IsBoolean()
     esdelMadrid: boolean;
 
+    @IsOptional()
     @IsArray() // Decorador para validar que es un array
     @ValidateNested({ each: true }) // Decorador para validar que es un array de objetos y que cada objeto cumple con las validaciones del AddressDto
     @Type(() => AddressDto) // Decorador para transformar el objeto a la clase AddressDto 
