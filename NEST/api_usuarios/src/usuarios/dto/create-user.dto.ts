@@ -1,68 +1,63 @@
-import {
-  ArrayMaxSize, ArrayMinSize, IsArray, IsInt, IsNumber,
-  IsOptional,
-  IsString,
-  Matches,
-  Max,
-  MaxLength,
-    Min,
-    MinLength,
+import { IsArray, IsNumber, IsInt, IsString, Min, Max, IsEmail, IsEmpty, IsNotEmpty, 
+    IsOptional, MinLength, MaxLength, IsAlpha, 
+    ArrayMinSize, ArrayMaxSize, Matches, 
     IsIn,
     IsBoolean,
     IsUUID,
-    ValidateNested
-} from "class-validator";
+    ValidateNested} from "class-validator";
 
-import { AddressDto } from "./adress.dto";
+import { AdressDto } from "./adress.dto";
 import { Type } from "class-transformer";
-import { Optional } from "@nestjs/common";
-//peticion a los roles que hay en la tabla roles de la api
+//peticion a los roles que hay en la tabla de roles de la api
 const roles: string[] = ['administrador', 'usuario', 'invitado'];
 
 export class CreateUserDto {
-    @IsUUID() // Decorador para validar que es un UUID (identificador único universal 32 o 36 caracteres(-))
-    //@IsNumber() // Decorador para validar que es un número
+
+   // @IsNumber() /* funcion externa que valida que es un número */
+    @IsUUID() //ES UN IDENTIFICADOR UNICO UNIVERSAL 32 o 36 caracteres (-)
     id: number;
-
-    @IsString()
-    @IsOptional() // Decorador para validar que es un string y opcional
-    @MinLength(3, { message: 'El nombre debe tener al menos 3 caracteres' })
-    @MaxLength(50, { message: 'El nombre no puede tener más de 50 caracteres' })
-    name: string;
-
-    @IsString() // Decorador para validar que es un string
-
-    email: string;
-
-
-    @IsInt({ message: 'La edad debe ser un número entero' })
-    @Max(100, { message: 'La edad no puede ser mayor a 100' })
-    @Min(18, { message: 'La edad no puede ser menor a 18' })
+    //Edad esta comprendidad entre 18 y 58
+    @IsInt({message: 'La edad es un entero'}) /* funcion externa que valida que es un número */
+    @Min(18, {message: 'La edad minima es 18 años'})
+    @Max(58, {message: 'La edad maxima es 58 años'})
     edad: number;
 
-    @IsArray() // Decorador para validar que es un array
-    @ArrayMinSize(1, { message: 'Debe tener al menos un teléfono' })
-    @ArrayMaxSize(3, { message: 'No puede tener más de 3 teléfonos' })
+    @IsOptional()
+    @IsString() /* funcion externa que valida que es un string */
+    @MinLength(5, {message: 'namo: Minimo 5 caracteres'})
+    @MaxLength(8, {message: 'name: Maximo 8 caracteres'})
+    name: string;
+
+    @IsEmail() /* funcion externa que valida que es un string */
+    email: string;
+
+    @IsOptional()
+    @IsArray() /* funcion externa que valida que es un array */
+    @ArrayMinSize(2, {message: 'Debe tener al menos 2 teléfonos'})
+    @ArrayMaxSize(3, {message: 'Debe tener  3 teléfonos'})    
     telefonos: string[];
 
+    @IsOptional()
     @IsString()
-    @Matches(/^[0-9]{8}[A-Za-z]$/, { message: 'El NIF no es válido' }) // Decorador para validar que es un string y que cumple con el formato de NIF
+    @Matches(/^\d{8}[A-Z]$/, {message: 'El nif no es correcto, 8 números y una letra mayúscula'})
     nif: string;
 
-    @IsIn(roles, { message: `El rol debe ser uno de los siguientes: ${roles}` })
+    @IsIn(roles, {message: `El rol debe ser uno de los siguientes: ${roles}`})
     rol: string;
 
     @IsOptional()
     @IsBoolean()
-    esdelMadrid: boolean;
+    esdelMadrid: boolean; //true o false
 
     @IsOptional()
-    @IsArray() // Decorador para validar que es un array
-    @ValidateNested({ each: true }) // Decorador para validar que es un array de objetos y que cada objeto cumple con las validaciones del AddressDto
-    @Type(() => AddressDto) // Decorador para transformar el objeto a la clase AddressDto 
-    direcciones: AddressDto[];//array de direcciones (AddressDto)
+    @IsArray()
+    @ArrayMinSize(3, {message: 'Debe tener al menos 3 direcciones'})
+    @ValidateNested({each: true}) //valida cada uno de los elementos del array
+    @Type(() => AdressDto) //indica el tipo de los elementos del array
+    direcciones: AdressDto[]; //array de direcciones
+   
 }
 
-function IsMinLength(arg0: number, arg1: { message: string; }): (target: CreateUserDto, propertyKey: string) => void {
+function IsMinLength(arg0: number, arg1: { message: string; }): (target: CreateUserDto, propertyKey: "name") => void {
     throw new Error("Function not implemented.");
 }

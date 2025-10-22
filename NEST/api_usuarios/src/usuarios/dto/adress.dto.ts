@@ -1,6 +1,6 @@
 import { IsNumber, IsString } from "class-validator";
 
-export class AddressDto {
+export class AdressDto {
     @IsString()
     calle: string;
 
@@ -10,6 +10,6 @@ export class AddressDto {
     @IsString()
     ciudad: string;
 
-    @IsNumber()
-    numero: number;
+    @IsString()
+    numero: string;
 }
