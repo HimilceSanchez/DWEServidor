@@ -3,8 +3,10 @@ import { UsuariosService } from './usuarios.service';
 import { CreateUserDto } from './dto/create-user.dto';
 
 @Controller('usuarios') /* tabla de mapeo ruta y controlador */
+// 
 export class UsuariosController {
   //inyectar el servicio UsuariosService en UsuariosController
+  //Inyectar ORM en el servicio
   //solo se inyectan clases con el decorador @Injectable
   constructor(private readonly usuariosService: UsuariosService) {}
 

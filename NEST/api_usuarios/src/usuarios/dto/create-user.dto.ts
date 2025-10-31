@@ -6,18 +6,21 @@ import { IsArray, IsNumber, IsInt, IsString, Min, Max, IsEmail, IsEmpty, IsNotEm
     IsUUID,
     ValidateNested} from "class-validator";
 
-import { AdressDto } from "./adress.dto";
+
 import { Type } from "class-transformer";
+import { AdressDto } from "src/common/dto/adress.dto";
 //peticion a los roles que hay en la tabla de roles de la api
 const roles: string[] = ['administrador', 'usuario', 'invitado'];
 
 export class CreateUserDto {
 
    // @IsNumber() /* funcion externa que valida que es un número */
-    @IsUUID() //ES UN IDENTIFICADOR UNICO UNIVERSAL 32 o 36 caracteres (-)
-    id: number;
+    @IsString() //ES UN IDENTIFICADOR UNICO UNIVERSAL 32 o 36 caracteres (-)
+    id: string;
+   
     //Edad esta comprendidad entre 18 y 58
     @IsInt({message: 'La edad es un entero'}) /* funcion externa que valida que es un número */
+    @IsOptional()
     @Min(18, {message: 'La edad minima es 18 años'})
     @Max(58, {message: 'La edad maxima es 58 años'})
     edad: number;
@@ -49,15 +52,14 @@ export class CreateUserDto {
     @IsBoolean()
     esdelMadrid: boolean; //true o false
 
-    @IsOptional()
-    @IsArray()
-    @ArrayMinSize(3, {message: 'Debe tener al menos 3 direcciones'})
-    @ValidateNested({each: true}) //valida cada uno de los elementos del array
-    @Type(() => AdressDto) //indica el tipo de los elementos del array
-    direcciones: AdressDto[]; //array de direcciones
+    // @IsOptional()
+    // @IsArray()
+    // @ArrayMinSize(3, {message: 'Debe tener al menos 3 direcciones'})
+    // @ValidateNested({each: true}) //valida cada uno de los elementos del array
+    // @Type(() => AdressDTO) //indica el tipo de los elementos del array
+    // direcciones: AdressDTO[]; //array de direcciones
    
-}
-
-function IsMinLength(arg0: number, arg1: { message: string; }): (target: CreateUserDto, propertyKey: "name") => void {
-    throw new Error("Function not implemented.");
+    @ValidateNested() //valida cada uno de los elementos del array
+    @Type(() => AdressDto) //indica el tipo de los elementos del array
+    direccion: AdressDto
 }

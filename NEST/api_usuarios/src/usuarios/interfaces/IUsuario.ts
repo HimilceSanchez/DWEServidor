@@ -1,4 +1,3 @@
-
 //definir la estructura de datos de un objeeto usuario
 //Interfaces --> a las estructuras de datos que se transmiten por la red
 //types -->. para definir estructuras de datos internas o esquemas de datos
@@ -11,7 +10,7 @@ export interface IAdress {
     pais: string;
 }
 export interface IUser {
-    id: number; //uuid
+    
     name: string;
     email: string;
     edad: number;
