@@ -21,7 +21,7 @@ export class UsuariosService {
     // this.db = new Low<Data>(adaptador, { users: [] } );
   }
 
-  async findOne(id: number): Promise<IUser | null>{
+  async findOne(id: string): Promise<IUser | null>{
     console.log(id)
     // const data = await this.db.read();//se bloquea
  //   const usuario = this.db.data.users.find(usuario => usuario.id === parseInt(id));

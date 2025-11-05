@@ -5,11 +5,17 @@ export class AdressDto {
     calle: string;
 
     @IsString()
-    pais: string;
-
+    numero: string;
+    
     @IsString()
     ciudad: string;
 
     @IsString()
-    numero: string;
+    provincia: string;
+
+    @IsString()
+    pais: string;
+
+    @IsNumber()
+    codigo_postal: number;
 }

@@ -1,0 +1,139 @@
+[
+  {
+    "nif": "X0000000A",
+    "id": "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+    "name": "Antonio García",
+    "edad": 45,
+    "rol": "Cliente",
+    "direccion": {
+      "calle": "Calle Mayor 15",
+      "pais": "España",
+      "ciudad": "Madrid",
+      "numero": "15"
+    }
+    },
+    {
+    "nif": "Y1111111B",
+    "id": "b2c3d4e5-f678-9012-3456-7890abcdef01",
+    "name": "Sofía Pérez",
+    "edad": 32,
+    "rol": "Cliente",
+    "direccion": {
+      "calle": "Avenida Diagonal 234",
+      "pais": "España",
+      "ciudad": "Barcelona",
+      "numero": "234"
+    }
+  },
+  {
+    "nif": "Z2222222C",
+    "id": "c3d4e5f6-7890-1234-5678-90abcdef0123",
+    "name": "Javier Ruiz",
+    "edad": 21,
+    
+    "rol": "Cliente",
+    "direccion": {
+      "calle": "Paseo de Gracia 10",
+      "pais": "España",
+      "ciudad": "Sevilla",
+      "numero": "10"
+    }
+  },
+  {
+    "nif": "T3333333D",
+    "id": "d4e5f678-9012-3456-7890-abcdef012345",
+    "name": "Laura Gómez",
+    "edad": 58,
+    
+    "rol": "Cliente",
+    "direccion": {
+      "calle": "Rúa do Vilar 50",
+      "pais": "España",
+      "ciudad": "Santiago de Compostela",
+      "numero": "50"
+    }
+  },
+  {
+    "nif": "S4444444E",
+    "id": "e5f67890-1234-5678-90ab-cdef01234567",
+    "name": "Manuel Torres",
+    "edad": 19,
+    
+    "rol": "Cliente",
+    "direccion": {
+      "calle": "Gran Vía 80",
+      "pais": "España",
+      "ciudad": "Valencia",
+      "numero": "80"
+    }
+  },
+  {
+    "nif": "R5555555F",
+    "id": "f6789012-3456-7890-abcd-ef0123456789",
+    "name": "Elena Vargas",
+    "edad": 28,
+    
+    "rol": "Cliente",
+    "direccion": {
+      "calle": "Calle Larios 5",
+      "pais": "España",
+      "ciudad": "Málaga",
+      "numero": "5"
+    }
+  },
+  {
+    "nif": "Q6666666G",
+    "id": "01234567-89ab-cdef-0123-456789abcdef",
+    "name": "Pablo Castro",
+    "edad": 65,
+    "rol": "Cliente",
+    "direccion": {
+      "calle": "Plaza Mayor 1",
+      "pais": "España",
+      "ciudad": "Salamanca",
+      "numero": "1"
+    }
+  },
+  {
+    "nif": "P7777777H",
+    "id": "12345678-9abc-def0-1234-56789abcdef0",
+    "name": "Marta Díez",
+    "edad": 40,
+    "rol": "Cliente",
+    "direccion": {
+      "calle": "Carrer Blai 33",
+      "pais": "España",
+      "ciudad": "Tarragona",
+      "numero": "33"
+    }
+  },
+  {
+    "nif": "N8888888I",
+    "id": "23456789-abcd-ef01-2345-6789abcdef01",
+    "name": "Carlos López",
+    "edad": 24,
+    
+    "rol": "Cliente",
+    "direccion": {
+      "calle": "Avenida de la Libertad 100",
+      "pais": "España",
+      "ciudad": "Bilbao",
+      "numero": "100"
+    }
+  }, 
+   
+  {
+    "nif": "M9999999J",
+    "id": "34567890-bcde-f012-3456-789abcdef012",
+    "name": "Ana Martín",
+    "edad": 37,
+   
+    "rol": "Cliente",
+    "direccion": {
+      "calle": "Calle San Fernando 2",
+      "pais": "España",
+      "ciudad": "Alicante",
+      "numero": "2"
+    }
+  }
+]

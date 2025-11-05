@@ -5,20 +5,27 @@
 
 export interface IAdress {
     calle: string;
+    provincia: string;
     numero: string;
     ciudad: string;
     pais: string;
+    codigo_postal: number;
+
 }
 export interface IUser {
     
-    name: string;
+    username: string;
+    password: string;
     email: string;
-    edad: number;
+    // edad: number;
     rol: string;
-    telefonos?: string[];
-    nif?: string;
-    esdelMadrid?: boolean;
-    direcciones?: IAdress[];
+    // telefonos?: string[];
+    id?: string;
+    foto?: string;
+    redes?: string;
+
+    // esdelMadrid?: boolean;
+    // direcciones?: IAdress[];
 } 
 
 export interface IRespUser {

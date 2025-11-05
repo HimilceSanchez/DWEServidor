@@ -16,7 +16,7 @@ export class Adress {
     @Column({ nullable:true,  length: 3})
     numero: string;
 
-    @Column({ nullable:true,  length: 6, name: 'c_postal'})
+    @Column({ nullable:true,  length: 6, name: 'codigo_postal'})
     cpostal: string;
 
     

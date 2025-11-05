@@ -1,11 +1,12 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ClientesModule } from './clientes/clientes.module';
-import { UsuariosModule } from './usuarios/usuarios.module';
+import { ClientesModule } from './modulos/clientes/clientes.module';
+import { UsuariosModule } from './modulos/usuarios/usuarios.module';
 import { Type } from 'class-transformer';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule,ConfigService } from '@nestjs/config';
+import { SeedModule } from './modulos/seed/seed.module';
 
 @Module({
   imports: [UsuariosModule, ClientesModule, ConfigModule.forRoot(), TypeOrmModule.forRoot({
@@ -17,7 +18,7 @@ import { ConfigModule,ConfigService } from '@nestjs/config';
     database: process.env.DB_DATABASE,
     autoLoadEntities: true,
     synchronize: true, //solo en desarrollo
-  })],
+  }), SeedModule],
   controllers: [AppController],
   providers: [AppService],
 })

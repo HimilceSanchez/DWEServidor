@@ -1,5 +1,5 @@
-import { IsEmail, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength, ValidateNested } from 'class-validator';
-import { AdressDto } from '../../common/dto/adress.dto';
+import { IsEmail, IsInt, IsNumber, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength, ValidateNested } from 'class-validator';
+import { AdressDto } from '../../../common/dto/adress.dto';
 import { Type } from 'class-transformer';
 
 export class CreateClienteDto {
@@ -16,12 +16,14 @@ export class CreateClienteDto {
 
     @IsOptional()
     @IsString() /* funcion externa que valida que es un string */
-    name: string;
-
-    @IsEmail() /* funcion externa que valida que es un string */
-    email: string;
+    nombre: string;
 
     @IsOptional()
+    @IsString() /* funcion externa que valida que es un string */
+    apellido: string;
+
+    @IsOptional()
+    @IsNumber()
    comision: number;
 
 

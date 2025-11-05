@@ -3,45 +3,35 @@
 import { Adress } from "src/common/entities/adress";
 import { BeforeInsert, Column, CreateDateColumn, Entity, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 
-//create table usuario (id ....)
-//LOGICA DE NEGOCIO DE LA ENTIDAD USUARIO. Hola
 
-
-@Entity('usuario')
-export class Usuario {
+@Entity('cliente')
+export class Cliente {
     
     @PrimaryColumn()
-    nif: string;
-
-    @Column('uuid')
-    id: string;
+    nif: string
 
     @Column({ nullable:true,  length: 30})
-    name: string;
+    nombre: string;
+    
+    @Column({ nullable:true,  length: 30})
+    apellidos: string;
 
     @Column('int', {default: 18})
     edad: number;
     
-    @Column({nullable: false, unique: true})
-    email: string;
+    // @Column({nullable: false, unique: true})
+    // email: string;
     
-    @Column()
-    rol: string;
+    @Column('float', {default: 0.3})
+    comision: number;
 
-    @Column(() => Adress, { prefix: 'direccion' }) direccion: Adress;
+    @Column(() => Adress, { prefix: '' }) adress: Adress;
+    
   
     //**** MECENISMOS DE SEGURIDAD  *****/
     //monitorizar y auditarlos registros de usuarios y 
     //tabla de accesos --> login/logout/change Profile ...  
-    @CreateDateColumn()
-    createdAt: Date;
-
-    @UpdateDateColumn()
-    updatedAt: Date;
-    
-    //deletedAt: Date;
-    //@Before/After-Insert/Update/Remove 
-
+   
 
     @BeforeInsert() //evento disparador
     CheckNif(){ // método manejador del evento
@@ -53,15 +43,15 @@ export class Usuario {
         }
 
     }
-    @BeforeInsert()
-    checkName() {
-        console.log('Antes de insertar el usuario en la BD');
-        if (!this.name){
-            this.name = 'invitado';
-        }
+//     @BeforeInsert()
+//     checkApellidos() {
+//         console.log('Antes de insertar el usuario en la BD');
+//         if (!this.apellidos){
+//             this.apellidos = 'invitado';
+//         }
 
-        this.name = this.name
-                    .replaceAll(' ', '_')
-                    .toUpperCase();  
-    }
+//         this.apellidos = this.apellidos
+//                     .replaceAll(' ', '_')
+//                     .toUpperCase();  
+//     }
 }
